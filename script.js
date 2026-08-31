@@ -118,28 +118,25 @@ if (contactForm) {
         submitButton.textContent = 'Sending...';
         submitButton.disabled = true;
         
-        try {
-            // IMPORTANT: Replace with your actual Google Apps Script Web App URL
-            const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxoQxZ-7_bvyacnRtXbCJ9TxPBr_vgxNcFfn3ckmlRFoYxGd61BoBzL0z5GhFNRgXZS/exec';
-            
-            const response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(data),
-                mode: 'no-cors' // Required for Google Apps Script
-            });
-            
-            // Since no-cors mode is used, we can't read the response
-            // Assume success if no error was thrown
-            showNotification('Thank you for your message! I\'ll get back to you soon.', 'success');
-            this.reset();
-            
-        } catch (error) {
-            showNotification('Sorry, there was an error sending your message. Please try again.', 'error');
-            console.error('Form submission error:', error);
-        } finally {
+try {
+    const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.error || 'Something went wrong');
+    }
+
+    showNotification('Thank you for your message! I\'ll get back to you soon.', 'success');
+    this.reset();
+} catch (error) {
+    showNotification('Sorry, there was an error sending your message. Please try again.', 'error');
+    console.error('Form submission error:', error);
+} finally {
             // Restore button state
             submitButton.textContent = originalText;
             submitButton.disabled = false;
