@@ -293,7 +293,7 @@ function launchMessageRocket(button, name) {
     const land = () => {
         dock.classList.add('received');
         setTimeout(() => dock.classList.add('expanded'), 350);
-        setTimeout(dismiss, 5500);
+        setTimeout(dismiss, 3200);
     };
 
     requestAnimationFrame(() => dock.classList.add('show'));
