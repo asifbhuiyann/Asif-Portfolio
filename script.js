@@ -100,8 +100,19 @@ if ('IntersectionObserver' in window && !prefersReducedMotion) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
+                const el = entry.target;
+                el.classList.add('visible');
+                observer.unobserve(el);
+                // Once revealed, drop the reveal transition + stagger delay so the
+                // element's own hover transitions take over cleanly.
+                const cleanup = e => {
+                    if (e && e.target !== el) return;
+                    el.classList.remove('reveal', 'visible');
+                    el.style.transitionDelay = '';
+                    el.removeEventListener('transitionend', cleanup);
+                };
+                el.addEventListener('transitionend', cleanup);
+                setTimeout(cleanup, 1500);
             }
         });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });

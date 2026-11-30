@@ -201,21 +201,6 @@ h1, h2, h3, h4 {
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 6px 18px -6px rgba(139, 92, 246, 0.7);
 }
 
-.nav-logo span {
-    font-family: var(--font-head);
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: #fff;
-    letter-spacing: 0.02em;
-}
-
-.nav-logo span b {
-    background: var(--grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
 .nav-menu {
     display: flex;
     align-items: center;
@@ -766,11 +751,15 @@ section {
     position: relative;
     overflow: hidden;
     padding: 2rem;
-    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    will-change: transform;
+    transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.4s ease;
 }
 
 .skill-category:hover {
-    transform: translateY(-8px);
+    transform: translateY(-6px);
     border-color: rgba(139, 92, 246, 0.45);
     box-shadow: var(--glow);
 }
@@ -786,11 +775,11 @@ section {
     color: #fff;
     background: var(--grad);
     box-shadow: 0 10px 25px -8px rgba(139, 92, 246, 0.8);
-    transition: transform 0.35s ease;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .skill-category:hover .skill-icon {
-    transform: rotate(-8deg) scale(1.08);
+    transform: rotate(-6deg) scale(1.06);
 }
 
 .skill-category h3 {
@@ -814,7 +803,11 @@ section {
     color: var(--text);
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--border);
-    transition: all 0.25s ease;
+    transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease;
 }
 
 .skill-list li:hover {
