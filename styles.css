@@ -1342,6 +1342,182 @@ section {
 .back-to-top:hover { transform: translateY(-4px); }
 
 /* =========================================================
+   "Message sent" rocket + inbox confirmation
+   ========================================================= */
+.send-dock {
+    position: fixed;
+    top: 96px;
+    left: 50%;
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-radius: 22px;
+    background: rgba(12, 14, 35, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 25px 60px -20px rgba(0, 0, 0, 0.9);
+    opacity: 0;
+    transform: translate(-50%, -24px) scale(0.6);
+    transition:
+        transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.35s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.send-dock.show {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+}
+
+.send-dock.received {
+    border-color: rgba(52, 211, 153, 0.55);
+    box-shadow: 0 25px 60px -20px rgba(0, 0, 0, 0.9), 0 0 40px -8px rgba(52, 211, 153, 0.55);
+}
+
+.send-dock-icon {
+    position: relative;
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    font-size: 1.45rem;
+    color: #fff;
+    background: var(--grad);
+    box-shadow: 0 10px 25px -8px rgba(139, 92, 246, 0.9);
+}
+
+/* ripple when the rocket lands */
+.send-dock-icon::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid var(--green);
+    opacity: 0;
+}
+
+.send-dock.received .send-dock-icon { animation: inbox-catch 0.65s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.send-dock.received .send-dock-icon::after { animation: inbox-ripple 0.8s ease-out; }
+
+.send-dock-check {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    color: #fff;
+    background: var(--green);
+    border: 2px solid var(--bg);
+    transform: scale(0);
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s;
+}
+
+.send-dock.received .send-dock-check { transform: scale(1); }
+
+.send-dock-text {
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-width 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.send-dock.expanded .send-dock-text {
+    max-width: 340px;
+    opacity: 1;
+    transition: max-width 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease 0.2s;
+}
+
+.send-dock-copy {
+    width: min(300px, calc(100vw - 130px));
+    padding: 0 14px 0 16px;
+}
+
+.send-dock-copy strong {
+    display: block;
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+    color: #fff;
+    line-height: 1.3;
+}
+
+.send-dock-copy span {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.45;
+}
+
+.send-rocket {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10002;
+    width: 46px;
+    height: 46px;
+    margin: -23px 0 0 -23px;
+    display: grid;
+    place-items: center;
+    font-size: 1.6rem;
+    color: #fff;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform;
+    filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.9)) drop-shadow(0 0 4px rgba(34, 211, 238, 0.8));
+}
+
+/* engine flame at the tail (bottom-left of the up-right pointing icon) */
+.send-rocket::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    bottom: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff7d6 0%, #fbbf24 35%, #f97316 60%, rgba(236, 72, 153, 0) 75%);
+    animation: flame-flicker 0.12s ease-in-out infinite alternate;
+}
+
+.rocket-spark {
+    position: fixed;
+    z-index: 10001;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, #fde68a 0%, #f97316 45%, rgba(236, 72, 153, 0) 72%);
+    animation: spark-fade 0.75s ease-out forwards;
+}
+
+@keyframes flame-flicker {
+    from { transform: scale(0.85); opacity: 0.85; }
+    to   { transform: scale(1.25); opacity: 1; }
+}
+
+@keyframes spark-fade {
+    to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
+}
+
+@keyframes inbox-catch {
+    0%   { transform: scale(1); }
+    30%  { transform: scale(1.22) translateY(5px); }
+    60%  { transform: scale(0.92); }
+    100% { transform: scale(1); }
+}
+
+@keyframes inbox-ripple {
+    from { opacity: 0.9; transform: scale(1); }
+    to   { opacity: 0; transform: scale(1.7); }
+}
+
+/* =========================================================
    Scroll reveal (class added by script.js)
    ========================================================= */
 .reveal {
