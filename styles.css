@@ -496,7 +496,12 @@ h1, h2, h3, h4 {
     position: relative;
     width: var(--size);
     aspect-ratio: 1;
+    /* --rx / --ry are set by script.js so the photo tilts toward the cursor */
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+.profile-wrap.tilting { transition: transform 0.15s ease-out; }
 
 /* faint dashed track the icons travel along */
 .profile-wrap::before {
@@ -506,6 +511,12 @@ h1, h2, h3, h4 {
     border-radius: 50%;
     border: 1px dashed rgba(255, 255, 255, 0.14);
     pointer-events: none;
+    transition: border-color 0.5s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.profile-wrap:hover::before {
+    border-color: rgba(255, 255, 255, 0.28);
+    transform: scale(1.03);
 }
 
 .profile-ring,
@@ -517,12 +528,16 @@ h1, h2, h3, h4 {
     animation: spin 8s linear infinite;
 }
 
+/* soft halo behind the ring */
 .profile-ring::after {
     content: '';
-    filter: blur(35px);
-    opacity: 0.7;
+    filter: blur(40px);
+    opacity: 0.22;
     animation: none;
+    transition: opacity 0.6s ease;
 }
+
+.profile-wrap:hover .profile-ring::after { opacity: 0.38; }
 
 .profile-avatar {
     position: absolute;
@@ -538,6 +553,27 @@ h1, h2, h3, h4 {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+}
+
+.profile-wrap:hover .profile-avatar img {
+    transform: scale(1.07);
+    filter: brightness(1.05) saturate(1.05);
+}
+
+/* light sheen that sweeps across the photo on hover */
+.profile-avatar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
+    transform: translateX(-120%);
+    pointer-events: none;
+}
+
+.profile-wrap:hover .profile-avatar::after {
+    transform: translateX(120%);
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Icons orbit the photo: each starts at its own --angle, travels a full

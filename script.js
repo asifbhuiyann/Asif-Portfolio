@@ -193,6 +193,32 @@ window.addEventListener('load', () => {
 });
 
 /* ---------------------------------------------------------
+   Hero photo: gentle 3D tilt toward the cursor on hover
+   --------------------------------------------------------- */
+const profileWrap = document.querySelector('.profile-wrap');
+const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+if (profileWrap && canHover && !prefersReducedMotion) {
+    const MAX_TILT = 10; // degrees
+
+    profileWrap.addEventListener('mouseenter', () => profileWrap.classList.add('tilting'));
+
+    profileWrap.addEventListener('mousemove', e => {
+        const r = profileWrap.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;   // -0.5 .. 0.5
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        profileWrap.style.setProperty('--ry', `${(px * MAX_TILT * 2).toFixed(2)}deg`);
+        profileWrap.style.setProperty('--rx', `${(-py * MAX_TILT * 2).toFixed(2)}deg`);
+    });
+
+    profileWrap.addEventListener('mouseleave', () => {
+        profileWrap.classList.remove('tilting');   // slower ease back to flat
+        profileWrap.style.setProperty('--rx', '0deg');
+        profileWrap.style.setProperty('--ry', '0deg');
+    });
+}
+
+/* ---------------------------------------------------------
    Contact form (posts to /api/contact)
    --------------------------------------------------------- */
 const contactForm = document.getElementById('contactForm');
