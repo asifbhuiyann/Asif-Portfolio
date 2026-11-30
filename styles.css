@@ -486,9 +486,22 @@ h1, h2, h3, h4 {
 }
 
 .profile-wrap {
+    --size: min(360px, 78vw);
+    --icon: 62px;
+    --orbit: calc(var(--size) / 2 + 22px);
     position: relative;
-    width: min(360px, 78vw);
+    width: var(--size);
     aspect-ratio: 1;
+}
+
+/* faint dashed track the icons travel along */
+.profile-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -22px;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.14);
+    pointer-events: none;
 }
 
 .profile-ring,
@@ -523,11 +536,18 @@ h1, h2, h3, h4 {
     object-fit: cover;
 }
 
+/* Icons orbit the photo: each starts at its own --angle, travels a full
+   circle, and counter-rotates so the glyph always stays upright. */
 .floating-icon {
     position: absolute;
+    top: 50%;
+    left: 50%;
     z-index: 2;
-    width: 62px;
-    height: 62px;
+    width: var(--icon);
+    height: var(--icon);
+    translate: -50% -50%;
+    transform: rotate(var(--angle)) translateX(var(--orbit)) rotate(calc(-1 * var(--angle)));
+    animation: orbit 24s linear infinite;
     display: grid;
     place-items: center;
     border-radius: 18px;
@@ -538,13 +558,23 @@ h1, h2, h3, h4 {
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--border-strong);
     box-shadow: var(--shadow);
-    animation: float 4s ease-in-out infinite;
 }
 
-.floating-icon.salesforce { top: 2%;   right: -4%;  color: #00a1e0; }
-.floating-icon.cloud      { bottom: 8%; left: -6%;  color: var(--cyan); animation-delay: -1s; }
-.floating-icon.code       { top: 42%;  left: -12%; color: var(--violet); animation-delay: -2s; }
-.floating-icon.bolt       { bottom: 2%; right: 4%;  color: #facc15; animation-delay: -3s; }
+.floating-icon.salesforce { --angle: -45deg;  color: #00a1e0; }
+.floating-icon.bolt       { --angle: 45deg;   color: #facc15; }
+.floating-icon.cloud      { --angle: 135deg;  color: var(--cyan); }
+.floating-icon.code       { --angle: 225deg;  color: var(--violet); }
+
+.profile-wrap:hover .floating-icon { animation-play-state: paused; }
+
+@keyframes orbit {
+    from {
+        transform: rotate(var(--angle)) translateX(var(--orbit)) rotate(calc(-1 * var(--angle)));
+    }
+    to {
+        transform: rotate(calc(var(--angle) + 360deg)) translateX(var(--orbit)) rotate(calc(-1 * var(--angle) - 360deg));
+    }
+}
 
 .scroll-indicator {
     position: absolute;
@@ -961,30 +991,27 @@ section {
     box-shadow: var(--glow);
 }
 
+/* The image fades out into the card via a mask on the (unscaled) wrapper,
+   so there is no hard edge or seam between the image and the title,
+   even while the image zooms on hover. */
 .project-image {
     position: relative;
     height: 200px;
     overflow: hidden;
-    background: var(--bg-2);
+    isolation: isolate;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
 }
 
 .project-image img {
     width: 100%;
     height: 100% !important;
     object-fit: cover;
-    backface-visibility: hidden;
+    transform-origin: center top;
     transition:
         transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
         filter 0.6s ease;
     filter: saturate(0.9) brightness(0.9);
-}
-
-.project-image::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 45%, rgba(7, 8, 22, 0.85));
-    pointer-events: none;
 }
 
 .project-card:hover .project-image img {
@@ -1414,7 +1441,7 @@ section {
 
     .hero-image { order: -1; }
 
-    .profile-wrap { width: min(270px, 70vw); }
+    .profile-wrap { --size: min(260px, 62vw); }
 
     .hero-description { margin-left: auto; margin-right: auto; text-align-last: center; }
 
@@ -1457,8 +1484,9 @@ section {
 
     .footer-links { justify-content: center; gap: 1rem; }
 
-    .floating-icon { width: 50px; height: 50px; font-size: 1.25rem; border-radius: 14px; }
-    .floating-icon.code { left: -8%; }
+    .profile-wrap { --icon: 46px; --orbit: calc(var(--size) / 2 + 16px); }
+    .profile-wrap::before { inset: -16px; }
+    .floating-icon { font-size: 1.15rem; border-radius: 13px; }
 
     .btn { padding: 13px 22px; }
 }
