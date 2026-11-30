@@ -293,7 +293,8 @@ function launchMessageRocket(button, name) {
     const land = () => {
         dock.classList.add('received');
         setTimeout(() => dock.classList.add('expanded'), 350);
-        setTimeout(dismiss, 3200);
+        // message opens at 350ms, stays fully visible for 2s, then collapses
+        setTimeout(dismiss, 350 + 2000);
     };
 
     requestAnimationFrame(() => dock.classList.add('show'));
