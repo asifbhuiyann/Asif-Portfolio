@@ -6,15 +6,23 @@
     <title>Asif Bhuiyan - Salesforce Developer & Web Developer</title>
     <link rel="icon" type="image/x-icon" href="images/logo.png">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#070816">
 </head>
 <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
             <div class="nav-logo">
-                <h2><img src="images/logo.png" alt="Asif Bhuiyan Logo" style="height: 40px; width: auto; vertical-align: middle;"></h2>
+                <a href="#home" aria-label="Asif Bhuiyan - Home">
+                    <img src="images/logo.png" alt="Asif Bhuiyan Logo">
+                    <span>Asif<b>.dev</b></span>
+                </a>
             </div>
             <ul class="nav-menu">
                 <li class="nav-item">
@@ -39,7 +47,8 @@
                     <a href="#contact" class="nav-link">Contact</a>
                 </li>
             </ul>
-            <div class="hamburger">
+            <a href="#contact" class="nav-cta"><i class="fas fa-paper-plane"></i> Hire Me</a>
+            <div class="hamburger" role="button" aria-label="Toggle navigation" tabindex="0">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
@@ -51,44 +60,49 @@
     <section id="home" class="hero">
         <div class="hero-container">
             <div class="hero-content">
+                <div class="hero-badge"><span class="pulse-dot"></span> Open to new opportunities</div>
+                <span class="hero-greeting">Hi there, I'm</span>
                 <h1 class="hero-title">
                     <span class="gradient-text">Asif Bhuiyan</span>
                 </h1>
-                <h2 class="hero-subtitle">Salesforce Developer</h2>
+                <h2 class="hero-subtitle"><i class="fab fa-salesforce"></i> Salesforce Developer</h2>
                 <p class="hero-description">
                     Passionate about delivering efficient, user-centric solutions across the Salesforce platform and modern web development.
                 </p>
                 <div class="hero-buttons">
-                    <a href="#contact" class="btn btn-primary">Get In Touch</a>
-                    <a href="#projects" class="btn btn-secondary">View My Work</a>
-                    <a href="https://drive.google.com/drive/folders/1VsxsNggF-gte_0J54-m2f3nRZwNcJBf3" target="_blank" class="btn btn-secondary">
-                        <i class="fas fa-file-pdf" style="margin-right: 5px;"></i> View Resume
+                    <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Get In Touch</a>
+                    <a href="#projects" class="btn btn-secondary"><i class="fas fa-layer-group"></i> View My Work</a>
+                    <a href="https://drive.google.com/drive/folders/1VsxsNggF-gte_0J54-m2f3nRZwNcJBf3" target="_blank" rel="noopener" class="btn btn-secondary">
+                        <i class="fas fa-file-pdf"></i> View Resume
                     </a>
+                </div>
+                <div class="hero-socials">
+                    <a href="https://linkedin.com/in/aasif-bhuiyan/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com/asifbhuiyann" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://x.com/asif__bhuiyan" target="_blank" rel="noopener" aria-label="X / Twitter"><i class="fab fa-x-twitter"></i></a>
+                    <a href="https://www.facebook.com/aasifbhuiyan/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                 </div>
             </div>
             <div class="hero-image">
-                <div class="profile-card">
+                <div class="profile-wrap">
+                    <div class="profile-ring"></div>
                     <div class="profile-avatar">
-                        <img src="images/ab.jpg" alt="AB" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                        <img src="images/ab.jpg" alt="Asif Bhuiyan">
                     </div>
-                    <div class="floating-icons">
-                        <div class="floating-icon salesforce">
-                            <i class="fab fa-salesforce"></i>
-                        </div>
-                        <div class="floating-icon cloud">
-                            <i class="fas fa-cloud"></i>
-                        </div>
-                     
-                    </div>
+                    <div class="floating-icon salesforce"><i class="fab fa-salesforce"></i></div>
+                    <div class="floating-icon cloud"><i class="fas fa-cloud"></i></div>
+                    <div class="floating-icon code"><i class="fas fa-code"></i></div>
+                    <div class="floating-icon bolt"><i class="fas fa-bolt"></i></div>
                 </div>
             </div>
         </div>
+        <a href="#about" class="scroll-indicator" aria-label="Scroll to About"></a>
     </section>
 
     <!-- About Section -->
     <section id="about" class="about">
         <div class="container">
-            <h2 class="section-title">About Me</h2>
+            <div class="section-header"><span class="section-eyebrow">Who I Am</span><h2 class="section-title">About Me</h2></div>
             <div class="about-content">
                 <div class="about-text">
                     <p>
@@ -120,7 +134,7 @@
                     </div>
                 </div>
                 <div class="about-image">
-                    <div class="about-card">
+                    <div class="about-card glass">
                         <h3>Specializations</h3>
                         <ul>
                             <li><i class="fas fa-check"></i> Sales Cloud &amp; Service Cloud</li>
@@ -142,9 +156,9 @@
     <!-- Skills Section -->
     <section id="skills" class="skills">
         <div class="container">
-            <h2 class="section-title">Technical Skills</h2>
+            <div class="section-header"><span class="section-eyebrow">What I Work With</span><h2 class="section-title">Technical Skills</h2></div>
             <div class="skills-grid">
-                <div class="skill-category">
+                <div class="skill-category glass">
                     <div class="skill-icon"><i class="fab fa-salesforce"></i></div>
                     <h3>Salesforce Development</h3>
                     <ul class="skill-list">
@@ -159,7 +173,7 @@
                     </ul>
                 </div>
 
-                <div class="skill-category">
+                <div class="skill-category glass">
                     <div class="skill-icon"><i class="fas fa-cogs"></i></div>
                     <h3>Salesforce Admin</h3>
                     <ul class="skill-list">
@@ -178,7 +192,7 @@
                     </ul>
                 </div>
 
-                <div class="skill-category">
+                <div class="skill-category glass">
                     <div class="skill-icon"><i class="fas fa-cubes"></i></div>
                     <h3>Specright</h3>
                     <ul class="skill-list">
@@ -195,7 +209,7 @@
                     </ul>
                 </div>
 
-                <div class="skill-category">
+                <div class="skill-category glass">
                     <div class="skill-icon"><i class="fas fa-code"></i></div>
                     <h3>Web Development</h3>
                     <ul class="skill-list">
@@ -212,7 +226,7 @@
                     </ul>
                 </div>
 
-                <div class="skill-category">
+                <div class="skill-category glass">
                     <div class="skill-icon"><i class="fas fa-laptop-code"></i></div>
                     <h3>Programming &amp; Tools</h3>
                     <ul class="skill-list">
@@ -226,7 +240,7 @@
                     </ul>
                 </div>
 
-                <div class="skill-category">
+                <div class="skill-category glass">
                     <div class="skill-icon"><i class="fas fa-tasks"></i></div>
                     <h3>DevOps &amp; Project Tools</h3>
                     <ul class="skill-list">
@@ -245,11 +259,11 @@
     <!-- Experience Section -->
     <section id="experience" class="experience">
         <div class="container">
-            <h2 class="section-title">Professional Experience</h2>
+            <div class="section-header"><span class="section-eyebrow">Where I Have Worked</span><h2 class="section-title">Professional Experience</h2></div>
             <div class="timeline">
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-content">
+                    <div class="timeline-content glass">
                         <h3>Junior Software Engineer</h3>
                         <h4>Micronetbd Inc</h4>
                         <span class="timeline-date">07/04/2025 - Present</span>
@@ -265,7 +279,7 @@
                 
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-content">
+                    <div class="timeline-content glass">
                         <h3>Software Engineer Intern</h3>
                         <h4>BJIT Ltd</h4>
                         <span class="timeline-date">16/11/2024 - 18/03/2025</span>
@@ -280,7 +294,7 @@
                 
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-content">
+                    <div class="timeline-content glass">
                         <h3>Full Stack Web Developer</h3>
                         <h4>Freelance</h4>
                         <span class="timeline-date">10/02/2020 - 10/10/2024</span>
@@ -299,11 +313,11 @@
     <!-- Projects Section -->
     <section id="projects" class="projects">
         <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
+            <div class="section-header"><span class="section-eyebrow">What I Have Built</span><h2 class="section-title">Featured Projects</h2></div>
             <div class="projects-grid">
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/price-tracker-home.png" alt="Price Tracker" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/price-tracker-home.png" alt="Price Tracker" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>Price Tracker for IT Products</h3>
@@ -314,14 +328,14 @@
                             <span>JavaScript</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/Price-Tracker-for-IT-Products" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/Price-Tracker-for-IT-Products" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
                 
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/foshol.png" alt="Digital Marketplace" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/foshol.png" alt="Digital Marketplace" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>Digital Marketplace with Plant Disease Detection</h3>
@@ -332,14 +346,14 @@
                             <span>React</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/Fosol-A-Blockchain-Based-Marketplace" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/Fosol-A-Blockchain-Based-Marketplace" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
                 
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/codebook.png" alt="CodeBook" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/codebook.png" alt="CodeBook" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>CodeBook - Book Store</h3>
@@ -350,14 +364,14 @@
                             <span>CSS</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/CodeBook-React" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/CodeBook-React" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/cinemabook.png" alt="CinemaBook" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/cinemabook.png" alt="CinemaBook" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>CinemaBook - Browse Latest Movies</h3>
@@ -368,14 +382,14 @@
                             <span>React</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/CinemaBook" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/CinemaBook" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/shobjanta.png" alt="ShobJanta" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/shobjanta.png" alt="ShobJanta" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>ShobJanta - A Search Engine</h3>
@@ -386,14 +400,14 @@
                             <span>PHP</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/API_Implemented_Search_Engine" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/API_Implemented_Search_Engine" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/nsufac.png" alt="NSU Faculty Bot" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/nsufac.png" alt="NSU Faculty Bot" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>NSU Faculty Details Bot</h3>
@@ -404,14 +418,14 @@
                             <span>Automation</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/Nsu-Faculty-Details-Bot" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/Nsu-Faculty-Details-Bot" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/taskmate.png" alt="Task Mate" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/taskmate.png" alt="Task Mate" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>Task Mate</h3>
@@ -422,14 +436,14 @@
                             <span>CSS</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/TaskApp" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/TaskApp" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/blog.png" alt="Blog Writing" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/blog.png" alt="Blog Writing" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>Blog Writing - Writers Haven</h3>
@@ -440,14 +454,14 @@
                             <span>JavaScript</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/Blog-Writing" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/Blog-Writing" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/terminal.png" alt="Linux Terminal" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/terminal.png" alt="Linux Terminal" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>Linux Terminal Using Command System</h3>
@@ -458,14 +472,14 @@
                             <span>OS Concepts</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/Linux-Terminal-Using-Command-System-CSE-323_Operating_System" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/Linux-Terminal-Using-Command-System-CSE-323_Operating_System" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/brick.png" alt="DX Ball Game" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/brick.png" alt="DX Ball Game" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>DX Ball Game</h3>
@@ -476,14 +490,14 @@
                             <span>OOP</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/DX-BALL-GAME-CSE-215" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/DX-BALL-GAME-CSE-215" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/doorlock.png" alt="Door Lock System" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/doorlock.png" alt="Door Lock System" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>Password Based Door Lock Using Microprocessor</h3>
@@ -494,14 +508,14 @@
                             <span>Hardware</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/Password-Based-Door-Lock-System-Using-8086-Microprocessor" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/Password-Based-Door-Lock-System-Using-8086-Microprocessor" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/flight.png" alt="Flight Booking" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/flight.png" alt="Flight Booking" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>Online Flight Booking System</h3>
@@ -512,14 +526,14 @@
                             <span>Database Design</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/Online-Flight-Booking-System-CSE-311-Database-Management" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/Online-Flight-Booking-System-CSE-311-Database-Management" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/gptbot.png" alt="Chatbot" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/gptbot.png" alt="Chatbot" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>Chatbot Using ChatGPT</h3>
@@ -530,14 +544,14 @@
                             <span>NLP</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/Chatbot-Using-GPT" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/Chatbot-Using-GPT" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/Sentiment.png" alt="Sentiment Analysis" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/Sentiment.png" alt="Sentiment Analysis" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>Sentiment Analysis On Clothing Reviews</h3>
@@ -548,14 +562,14 @@
                             <span>NLP</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/Sentiment-Analysis-On-Women-s-Clothing-Reviews" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/Sentiment-Analysis-On-Women-s-Clothing-Reviews" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/launch.png" alt="Launch Page" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/launch.png" alt="Launch Page" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>Interactive Launching Page</h3>
@@ -566,14 +580,14 @@
                             <span>HTML5</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/Coming-Soon-Interactive-Timer-Page" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/Coming-Soon-Interactive-Timer-Page" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/stopwatch.png" alt="Stopwatch" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/stopwatch.png" alt="Stopwatch" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>Online Stopwatch</h3>
@@ -584,14 +598,14 @@
                             <span>HTML</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/Stopwatch" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/Stopwatch" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/password-generator.png" alt="Password Generator" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/password-generator.png" alt="Password Generator" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>Random Password Generator</h3>
@@ -602,14 +616,14 @@
                             <span>CSS</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/Random-Password-Generator" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/Random-Password-Generator" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/t2s.png" alt="Text to Speech" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/t2s.png" alt="Text to Speech" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>Text To Speech Converter</h3>
@@ -620,14 +634,14 @@
                             <span>HTML5</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/Text-To-Speech-Converter" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/Text-To-Speech-Converter" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/qr.png" alt="QR Code Generator" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/qr.png" alt="QR Code Generator" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>QR Code Generator</h3>
@@ -638,14 +652,14 @@
                             <span>Canvas API</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/QR-Code-Generator" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/QR-Code-Generator" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card glass">
                     <div class="project-image">
-                        <img src="images/popup.png" alt="Pop Up Window" style="width: 100%; height: 200px; object-fit: cover;">
+                        <img src="images/popup.png" alt="Pop Up Window" loading="lazy">
                     </div>
                     <div class="project-content">
                         <h3>Pop Up Window</h3>
@@ -656,7 +670,7 @@
                             <span>DOM Manipulation</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/asifbhuiyann/Pop-Up-Window" class="project-link">View Details</a>
+                            <a href="https://github.com/asifbhuiyann/Pop-Up-Window" class="project-link" target="_blank" rel="noopener">View on GitHub</a>
                         </div>
                     </div>
                 </div>
@@ -667,18 +681,16 @@
     <!-- Achievements Section -->
     <section id="achievements" class="achievements">
         <div class="container">
-            <h2 class="section-title">Achievements</h2>
-            <div class="achievement-list">
-                <ul style="max-width: 800px; margin: 0 auto; text-align: left;">
-                    <li><i class="fas fa-trophy" style="color: #4a90e2; margin-right: 10px;"></i> Completed Thesis on Covid Detection Using X-Ray Image</li>
-                    <li><i class="fas fa-trophy" style="color: #4a90e2; margin-right: 10px;"></i> Trailhead Double Star Ranger on Salesforce Platform</li>
-                    <li><i class="fas fa-trophy" style="color: #4a90e2; margin-right: 10px;"></i> First Position in P.S.C and J.S.C in Rupgonj Thana</li>
-                    <li><i class="fas fa-trophy" style="color: #4a90e2; margin-right: 10px;"></i> Scholarship recipient in P.S.C and J.S.C Examinations</li>
-                    <li><i class="fas fa-trophy" style="color: #4a90e2; margin-right: 10px;"></i> Active member of IEEE NSU Student Platform</li>
-                    <li><i class="fas fa-trophy" style="color: #4a90e2; margin-right: 10px;"></i> Member of Science Club at Rouf College</li>
-                    <li><i class="fas fa-trophy" style="color: #4a90e2; margin-right: 10px;"></i> 25% Merit Waiver Based on Academic Performance at NSU</li>
-                    <li><i class="fas fa-trophy" style="color: #4a90e2; margin-right: 10px;"></i> Received 5 scholarships at Secondary level education</li>
-                </ul>
+            <div class="section-header"><span class="section-eyebrow">Milestones</span><h2 class="section-title">Achievements</h2></div>
+            <div class="achievement-grid">
+                <div class="achievement-card"><i class="fas fa-virus-covid"></i><p>Completed Thesis on Covid Detection Using X-Ray Image</p></div>
+                <div class="achievement-card"><i class="fas fa-cloud"></i><p>Trailhead Double Star Ranger on Salesforce Platform</p></div>
+                <div class="achievement-card"><i class="fas fa-medal"></i><p>First Position in P.S.C and J.S.C in Rupgonj Thana</p></div>
+                <div class="achievement-card"><i class="fas fa-graduation-cap"></i><p>Scholarship recipient in P.S.C and J.S.C Examinations</p></div>
+                <div class="achievement-card"><i class="fas fa-microchip"></i><p>Active member of IEEE NSU Student Platform</p></div>
+                <div class="achievement-card"><i class="fas fa-flask"></i><p>Member of Science Club at Rouf College</p></div>
+                <div class="achievement-card"><i class="fas fa-award"></i><p>25% Merit Waiver Based on Academic Performance at NSU</p></div>
+                <div class="achievement-card"><i class="fas fa-trophy"></i><p>Received 5 scholarships at Secondary level education</p></div>
             </div>
         </div>
     </section>
@@ -686,7 +698,7 @@
     <!-- Contact Section -->
     <section id="contact" class="contact">
         <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
+            <div class="section-header"><span class="section-eyebrow">Contact</span><h2 class="section-title">Get In Touch</h2></div>
             <div class="contact-content">
                 <div class="contact-info">
                     <h3>Let's Work Together</h3>
@@ -717,21 +729,23 @@
                     </div>
                     
                     <div class="social-links">
-                        <a href="https://linkedin.com/in/aasif-bhuiyan/" class="social-link"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://github.com/asifbhuiyann" class="social-link"><i class="fab fa-github"></i></a>
-                        <a href="https://x.com/asif__bhuiyan" class="social-link"><i class="fab fa-twitter"></i></a>
-                        <a href="https://www.facebook.com/aasifbhuiyan/" class="social-link"><i class="fab fa-facebook"></i></a>
-                        <!-- <a href="https://sites.google.com/view/asifbhuiyan" class="social-link"><i class="fas fa-globe"></i></a> -->
+                        <a href="https://linkedin.com/in/aasif-bhuiyan/" class="social-link" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/asifbhuiyann" class="social-link" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+                        <a href="https://x.com/asif__bhuiyan" class="social-link" target="_blank" rel="noopener"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://www.facebook.com/aasifbhuiyan/" class="social-link" target="_blank" rel="noopener"><i class="fab fa-facebook"></i></a>
+                        <!-- <a href="https://sites.google.com/view/asifbhuiyan" class="social-link" target="_blank" rel="noopener"><i class="fas fa-globe"></i></a> -->
                     </div>
                 </div>
                 
-                <div class="contact-form">
+                <div class="contact-form glass">
                     <form id="contactForm">
-                        <div class="form-group">
-                            <input type="text" id="name" name="name" placeholder="Your Name" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" id="email" name="email" placeholder="Your Email" required>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" id="name" name="name" placeholder="Your Name" aria-label="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="email" name="email" placeholder="Your Email" aria-label="Your Email" required>
+                            </div>
                         </div>
                         <div class="form-group">
                             <input type="text" id="subject" name="subject" placeholder="Subject" required>
@@ -739,7 +753,7 @@
                         <div class="form-group">
                             <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary" style="background-color: #4a90e2; color: white; border: none; padding: 12px 30px; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.backgroundColor='#357abd'; this.style.color='white';" onmouseout="this.style.backgroundColor='#4a90e2'; this.style.color='white';">Send Message</button>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> <span>Send Message</span></button>
                     </form>
                 </div>
             </div>
@@ -757,12 +771,16 @@
                     <a href="#home">Home</a>
                     <a href="#about">About</a>
                     <a href="#skills">Skills</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#projects">Projects</a>
                     <a href="#achievements">Achievements</a>
                     <a href="#contact">Contact</a>
                 </div>
             </div>
         </div>
     </footer>
+
+    <button class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
     <script src="script.js"></script>
 </body>
