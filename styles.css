@@ -198,7 +198,7 @@ h1, h2, h3, h4 {
     height: 34px;
     width: auto;
     border-radius: 10px;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 6px 18px -6px rgba(139, 92, 246, 0.7);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 6px 18px -6px rgba(41, 160, 226, 0.75);
 }
 
 .nav-menu {
