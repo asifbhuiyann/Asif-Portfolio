@@ -194,11 +194,56 @@ h1, h2, h3, h4 {
     text-decoration: none;
 }
 
+.nav-logo a {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    animation: logo-glow 2.6s ease-in-out infinite;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* light sweep that passes over the logo every few seconds */
+.nav-logo a::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        100deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.65) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-20deg);
+    pointer-events: none;
+    animation: logo-shine 3.5s ease-in-out infinite;
+}
+
+.nav-logo a:hover {
+    transform: scale(1.1) rotate(-6deg);
+}
+
 .nav-logo img {
+    display: block;
     height: 34px;
     width: auto;
     border-radius: 10px;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 6px 18px -6px rgba(41, 160, 226, 0.75);
+}
+
+@keyframes logo-glow {
+    0%, 100% {
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 10px 0 rgba(41, 160, 226, 0.45);
+    }
+    50% {
+        box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.6), 0 0 22px 4px rgba(41, 160, 226, 0.85);
+    }
+}
+
+@keyframes logo-shine {
+    0%   { left: -75%; }
+    40%, 100% { left: 130%; }
 }
 
 .nav-menu {
