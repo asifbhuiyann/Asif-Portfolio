@@ -397,25 +397,43 @@ h1, h2, h3, h4 {
     font-weight: 500;
 }
 
+.hero-badge {
+    animation: badge-glow 2.4s ease-in-out infinite;
+}
+
 .badge-text {
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 0.12em;
     background: linear-gradient(
         90deg,
-        var(--muted) 0%,
-        var(--muted) 40%,
-        #ffffff 50%,
-        var(--muted) 60%,
-        var(--muted) 100%
+        #34d399 0%,
+        #60a5fa 25%,
+        #a78bfa 50%,
+        #60a5fa 75%,
+        #34d399 100%
     );
-    background-size: 250% 100%;
+    background-size: 200% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: badge-shimmer 3.2s ease-in-out infinite;
+    animation: badge-flow 3s linear infinite;
 }
 
-@keyframes badge-shimmer {
-    0%   { background-position: 100% 50%; }
-    60%, 100% { background-position: 0% 50%; }
+@keyframes badge-flow {
+    from { background-position: 0% 50%; }
+    to   { background-position: 200% 50%; }
+}
+
+@keyframes badge-glow {
+    0%, 100% {
+        border-color: rgba(52, 211, 153, 0.35);
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+    }
+    50% {
+        border-color: rgba(96, 165, 250, 0.8);
+        box-shadow: 0 0 18px 2px rgba(96, 165, 250, 0.35);
+    }
 }
 
 .pulse-dot {
