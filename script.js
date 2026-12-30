@@ -95,8 +95,13 @@ const marqueeTrack = document.querySelector('.marquee-track');
 if (marqueeTrack && !prefersReducedMotion) {
     const copy = marqueeTrack.firstElementChild.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
     marqueeTrack.appendChild(copy);
     marqueeTrack.classList.add('looping');
+
+    // Tabbing to a link scrolls the strip to show it; undo that when focus leaves
+    const marquee = marqueeTrack.parentElement;
+    marquee.addEventListener('focusout', () => { marquee.scrollLeft = 0; });
 }
 
 /* ---------------------------------------------------------

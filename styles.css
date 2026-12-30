@@ -1294,7 +1294,8 @@ section {
 
 /* Runs only once script.js has added the second copy */
 .marquee-track.looping { animation: marquee 45s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee:hover .marquee-track,
+.marquee:has(a:focus-visible) .marquee-track { animation-play-state: paused; }
 
 .marquee-list {
     display: flex;
@@ -1307,6 +1308,17 @@ section {
     width: 210px;
     margin-right: 22px;
     text-align: center;
+}
+
+.client a {
+    display: block;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+}
+
+.client a:focus-visible {
+    outline: 2px solid var(--violet);
+    outline-offset: -2px;
 }
 
 /* Double width, for a client shown with a row of brand logos */
@@ -1345,7 +1357,10 @@ section {
     font-weight: 600;
     line-height: 1.4;
     color: var(--muted);
+    transition: color 0.25s ease;
 }
+
+.client a:hover .client-name { color: var(--heading); }
 
 @keyframes marquee {
     to { transform: translateX(-50%); }
