@@ -89,11 +89,22 @@ if (backToTop) {
 }
 
 /* ---------------------------------------------------------
+   Clients marquee: duplicate the list so it loops seamlessly
+   --------------------------------------------------------- */
+const marqueeTrack = document.querySelector('.marquee-track');
+if (marqueeTrack && !prefersReducedMotion) {
+    const copy = marqueeTrack.firstElementChild.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    marqueeTrack.appendChild(copy);
+    marqueeTrack.classList.add('looping');
+}
+
+/* ---------------------------------------------------------
    Reveal-on-scroll animations
    --------------------------------------------------------- */
 const revealTargets = document.querySelectorAll(
     '.section-header, .about-text, .about-card, .stat, .skill-category, .timeline-item, ' +
-    '.project-card, .achievement-card, .contact-info, .contact-form'
+    '.marquee, .project-card, .achievement-card, .contact-info, .contact-form'
 );
 
 if ('IntersectionObserver' in window && !prefersReducedMotion) {

@@ -1065,6 +1065,51 @@ section {
     transform: rotate(-6deg) scale(1.06);
 }
 
+/* Specright: wordmark on a dark tile, since half of the logo is white */
+.skill-icon.skill-logo {
+    width: fit-content;
+    padding: 0 20px;
+    background: #0b0d12;
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 10px 25px -10px rgba(0, 208, 0, 0.55);
+}
+
+.skill-logo img {
+    height: 22px;
+    width: auto;
+}
+
+.skill-category-wide { grid-column: 1 / -1; }
+
+.skill-category-wide .skill-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    column-gap: 2rem;
+}
+
+/* Desktop: two cards, the full-width Specright card, then three cards */
+@media (min-width: 1060px) {
+    .skills-grid { grid-template-columns: repeat(6, 1fr); }
+    .skill-category { grid-column: span 2; }
+    .skill-category:nth-child(-n + 2) { grid-column: span 3; }
+    .skill-category.skill-category-wide { grid-column: 1 / -1; }
+
+    .skill-category:nth-child(-n + 2) .skill-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-content: start;
+        column-gap: 2rem;
+    }
+}
+
+/* In multi-column lists every row keeps its divider */
+.skill-category-wide .skill-list li:last-child { border-bottom: 1px solid var(--border); }
+
+/* Two columns: let the last card fill its row */
+@media (max-width: 1059px) {
+    .skill-category:last-child { grid-column: 1 / -1; }
+}
+
 .skill-category h3 {
     font-size: 1.3rem;
     color: var(--heading);
@@ -1095,7 +1140,7 @@ section {
     content: '';
     position: absolute;
     left: 0;
-    top: 50%;
+    top: calc(0.55rem + 0.85em); /* middle of the first line */
     width: 7px;
     height: 7px;
     margin-top: -3.5px;
@@ -1230,6 +1275,80 @@ section {
     height: 2px;
     border-radius: 2px;
     background: var(--grad);
+}
+
+/* =========================================================
+   Clients marquee
+   ========================================================= */
+.marquee {
+    overflow: hidden;
+    padding: 10px 0;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+}
+
+/* Runs only once script.js has added the second copy */
+.marquee-track.looping { animation: marquee 45s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+.marquee-list {
+    display: flex;
+    flex-shrink: 0;
+    list-style: none;
+}
+
+/* Spacing is a margin on every item (not a gap) so both copies are equally wide */
+.client {
+    width: 210px;
+    margin-right: 22px;
+    text-align: center;
+}
+
+/* Double width, for a client shown with a row of brand logos */
+.client-wide { width: 442px; }
+
+/* Always white: the logos are drawn for a light background */
+.client-logo {
+    display: grid;
+    place-items: center;
+    height: 112px;
+    padding: 18px 24px;
+    border-radius: var(--radius-sm);
+    background: #fff;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.client-logo-ollie { background: #f0cbfe; }
+
+.client:hover .client-logo {
+    transform: translateY(-5px);
+    box-shadow: var(--glow);
+}
+
+.client-logo img {
+    max-width: 100%;
+    height: 74px;
+    object-fit: contain;
+}
+
+.client-name {
+    display: block;
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+@keyframes marquee {
+    to { transform: translateX(-50%); }
 }
 
 /* =========================================================
@@ -1933,6 +2052,11 @@ section {
     .floating-icon { font-size: 1.15rem; border-radius: 13px; }
 
     .btn { padding: 13px 22px; }
+
+    .client { width: 165px; margin-right: 14px; }
+    .client-wide { width: 320px; }
+    .client-logo { height: 96px; padding: 14px 18px; }
+    .client-logo img { height: 62px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1946,4 +2070,7 @@ section {
     html { scroll-behavior: auto; }
 
     .reveal { opacity: 1; translate: 0 0; }
+
+    /* No auto-scroll: let visitors swipe through the clients instead */
+    .marquee { overflow-x: auto; }
 }
